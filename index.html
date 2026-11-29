@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>SwasthyaVoice</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🩺 SwasthyaVoice<small>Your Voice, Understood. Your Health, Heard.</small></h1>
+      <nav role="tablist">
+        <button class="tab" role="tab" id="t1" aria-selected="true">Patient</button
+        ><button class="tab" role="tab" id="t2" aria-selected="false">Doctor dashboard</button>
+      </nav>
+    </header>
+    <main>
+      <section id="pv">
+        <div class="card">
+          <div class="demo">
+            <b>Demo build.</b> Speech uses your browser’s speech recognition (Chrome/Edge
+            recommended). Symptom extraction and translation are rule-based demo logic, not a live
+            LLM. No data leaves your device. Not a diagnostic tool.
+          </div>
+          <div id="greet" style="font-size: 20px; font-weight: 600">
+            Namaste! / ನಮಸ್ಕಾರ! / Hello!
+          </div>
+          <div style="color: var(--mut)">Choose your language / अपनी भाषा चुनें / ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ</div>
+          <div class="chips" id="langs">
+            <button class="chip" data-l="auto" aria-pressed="false">Auto / Hinglish</button>
+            <button class="chip" data-l="hi" aria-pressed="false">हिन्दी</button>
+            <button class="chip" data-l="kn" aria-pressed="false">ಕನ್ನಡ</button>
+            <button class="chip" data-l="en" aria-pressed="false">English</button>
+          </div>
+        </div>
+        <div class="card" id="conv">
+          <div id="chat" aria-live="polite"></div>
+          <div id="urgent" class="alert hide"></div>
+          <div class="mic-wrap">
+            <button id="mic" aria-label="Tap to speak">🎤</button>
+            <div id="status">Tell me what is troubling you.</div>
+          </div>
+          <div id="lowc" class="warn hide"></div>
+          <label for="ta">What I heard (you can correct it):</label>
+          <textarea id="ta" rows="2" placeholder="Speech or type here…"></textarea>
+          <div style="display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap">
+            <button class="btn p g" id="send">✓ This is correct, send</button
+            ><button class="btn g" id="demo">▶ Play demo (Hinglish)</button
+            ><button class="btn g" id="reset">New patient</button>
+          </div>
+        </div>
+        <div class="card hide" id="sum"></div>
+      </section>
+
+      <section id="dv" class="hide">
+        <div class="grid" style="grid-template-columns: 300px 1fr">
+          <div>
+            <h3 style="margin-top: 0">Patient intakes</h3>
+            <div id="list"></div>
+          </div>
+          <div class="card" id="detail">
+            <i style="color: var(--mut)">Select a patient to review.</i>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
