@@ -27,3 +27,10 @@ Every summary needs professional review.
 ## Files
 - `index.html`, `styles.css`, `app.js`: the app
 - `Dockerfile`, `docker-compose.yml`: nginx serving the app on port 3000
+
+## Advanced mode (optional AI)
+Run `docker compose up --build`. Without a key the app runs in demo mode (rule-based extraction).
+To enable AI extraction/translation, copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY`, and restart.
+The key stays on the server and is never sent to the browser.
+Intakes are stored by the server (`./data`), so the patient phone and doctor screen can be different devices.
+Doctors can pick standard instructions that are shown and read aloud in the patient's language.

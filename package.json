@@ -1,0 +1,14 @@
+{
+  "name": "swasthyavoice",
+  "version": "1.0.0",
+  "description": "SwasthyaVoice: voice-first, multilingual patient communication assistant for India.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/app.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}
