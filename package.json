@@ -5,6 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "start:https": "node server.js --https-only",
     "test": "node --test test/app.test.js"
   },
   "engines": {

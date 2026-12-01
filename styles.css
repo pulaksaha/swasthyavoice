@@ -57,6 +57,10 @@ body {
     "Noto Sans",
     "Noto Sans Devanagari",
     "Noto Sans Kannada",
+    "Noto Sans Tamil",
+    "Noto Sans Telugu",
+    "Noto Sans Malayalam",
+    "Noto Sans Bengali",
     sans-serif;
 }
 header {
@@ -102,7 +106,12 @@ h1 small {
   min-height: 44px;
   min-width: 44px;
 }
-:where(button, input, textarea, [tabindex]):focus-visible {
+.small-btn {
+  padding: 6px 12px;
+  min-height: 36px;
+  font-size: 14px;
+}
+:where(button, input, textarea, select, [tabindex]):focus-visible {
   outline: 3px solid var(--pri);
   outline-offset: 2px;
 }
@@ -158,11 +167,20 @@ main {
   font-size: 14px;
   margin-bottom: 12px;
 }
+.lang-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 0;
+}
 .chips {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin: 8px 0;
+  margin: 4px 0;
+}
+.select-lang {
+  max-width: 320px;
 }
 #chat {
   max-height: 300px;
@@ -225,7 +243,8 @@ main {
   font-weight: 600;
 }
 textarea,
-input {
+input,
+select {
   width: 100%;
   font: inherit;
   padding: 10px;
@@ -233,6 +252,14 @@ input {
   border: 1.5px solid var(--bd);
   background: var(--bg);
   color: var(--tx);
+}
+.input-group {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.input-group input {
+  flex: 1;
 }
 .alert {
   background: var(--redbg);
@@ -312,6 +339,35 @@ label {
   color: var(--mut);
   text-align: center;
 }
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+}
+.modal-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
 .hide {
-  display: none;
+  display: none !important;
 }

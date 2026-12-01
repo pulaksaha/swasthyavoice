@@ -23,6 +23,9 @@
         <span id="ai-badge" class="badge" aria-live="polite">
           AI key not set · demo mode (rule-based)
         </span>
+        <button type="button" class="btn small-btn" id="btn-settings" aria-haspopup="dialog">
+          ⚙ API Key &amp; AI
+        </button>
       </div>
     </header>
 
@@ -32,38 +35,71 @@
           <div id="mode-banner" class="demo">
             <b>Demo mode (AI key not set).</b> Speech uses your browser’s Web Speech API
             (Chrome/Edge recommended) or text input below. Symptom extraction and summaries use
-            built-in multilingual rule-based logic with no external API keys required. Not a
-            diagnostic tool.
+            built-in multilingual rule-based logic with no external API keys required. Click
+            <b>⚙ API Key &amp; AI</b> above to connect an API key for all-language AI accuracy.
           </div>
           <h2 id="greet" style="font-size: 20px; font-weight: 600; margin: 0 0 4px">
-            Namaste! / ನಮಸ್ಕಾರ! / Hello!
+            Namaste! / ನಮಸ್ಕಾರ! / வணக்கம்! / Hello!
           </h2>
           <div style="color: var(--mut)">
-            Choose your language / अपनी भाषा चुनें / ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ
+            Choose your language / अपनी भाषा चुनें / ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ / Speak in any language
           </div>
-          <div class="chips" id="langs" role="group" aria-label="Patient language">
-            <button type="button" class="chip" data-l="auto" aria-pressed="true">
-              Auto / Hinglish
-            </button>
-            <button type="button" class="chip" data-l="hi" aria-pressed="false">हिन्दी</button>
-            <button type="button" class="chip" data-l="kn" aria-pressed="false">ಕನ್ನಡ</button>
-            <button type="button" class="chip" data-l="en" aria-pressed="false">English</button>
+          <div class="lang-row">
+            <div class="chips" id="langs" role="group" aria-label="Patient language">
+              <button type="button" class="chip" data-l="auto" aria-pressed="true">
+                Auto / Mixed
+              </button>
+              <button type="button" class="chip" data-l="en" aria-pressed="false">English</button>
+              <button type="button" class="chip" data-l="hi" aria-pressed="false">हिन्दी</button>
+              <button type="button" class="chip" data-l="kn" aria-pressed="false">ಕನ್ನಡ</button>
+              <button type="button" class="chip" data-l="ta" aria-pressed="false">தமிழ்</button>
+              <button type="button" class="chip" data-l="te" aria-pressed="false">తెలుగు</button>
+              <button type="button" class="chip" data-l="ml" aria-pressed="false">മലയാളം</button>
+              <button type="button" class="chip" data-l="bn" aria-pressed="false">বাংলা</button>
+              <button type="button" class="chip" data-l="mr" aria-pressed="false">मराठी</button>
+              <button type="button" class="chip" data-l="gu" aria-pressed="false">ગુજરાતી</button>
+            </div>
+            <select id="lang-more" class="select-lang" aria-label="More languages">
+              <option value="">🌐 More languages (30+)…</option>
+              <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+              <option value="or">ଓଡ଼ିଆ (Odia)</option>
+              <option value="ur">اردو (Urdu)</option>
+              <option value="as">অসমীয়া (Assamese)</option>
+              <option value="ne">नेपाली (Nepali)</option>
+              <option value="si">සිංහල (Sinhala)</option>
+              <option value="es">Español (Spanish)</option>
+              <option value="fr">Français (French)</option>
+              <option value="de">Deutsch (German)</option>
+              <option value="pt">Português (Portuguese)</option>
+              <option value="ar">العربية (Arabic)</option>
+              <option value="zh">中文 (Chinese)</option>
+              <option value="ja">日本語 (Japanese)</option>
+              <option value="ko">한국어 (Korean)</option>
+              <option value="ru">Русский (Russian)</option>
+              <option value="it">Italiano (Italian)</option>
+              <option value="tr">Türkçe (Turkish)</option>
+              <option value="th">ไทย (Thai)</option>
+              <option value="vi">Tiếng Việt (Vietnamese)</option>
+              <option value="id">Bahasa Indonesia (Indonesian)</option>
+              <option value="sw">Kiswahili (Swahili)</option>
+            </select>
           </div>
         </div>
 
         <div class="card" id="conv">
           <div id="chat" aria-live="polite" aria-label="Intake conversation"></div>
           <div id="urgent" class="alert hide" role="alert"></div>
+          <div id="sec-warn" class="warn hide" role="alert"></div>
           <div class="mic-wrap">
             <button type="button" id="mic" aria-label="Tap to speak">🎤</button>
             <div id="status" aria-live="polite">Tell me what is troubling you.</div>
           </div>
           <div id="lowc" class="warn hide" role="status"></div>
-          <label for="ta">What I heard (you can edit or type in Hindi, Kannada, English, or Hinglish):</label>
+          <label for="ta">What I heard (you can edit or type in any language):</label>
           <textarea
             id="ta"
             rows="2"
-            placeholder="Tap the mic to speak, or type here and press Enter…"
+            placeholder="Tap the mic to speak, or type here in any language and press Enter…"
           ></textarea>
           <div class="actions">
             <button type="button" class="btn p g" id="send">✓ This is correct, send</button>
@@ -91,12 +127,71 @@
       </section>
     </main>
 
+    <!-- Alternate Feature: Runtime API Key & Multi-Provider AI Settings Modal -->
+    <div id="settings-modal" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="cfg-title">
+      <div class="modal-backdrop" id="cfg-backdrop"></div>
+      <div class="modal-card card">
+        <div class="modal-head">
+          <h2 id="cfg-title" style="margin: 0; font-size: 20px">⚙ API Key &amp; AI Settings</h2>
+          <button type="button" class="btn small-btn" id="cfg-close" aria-label="Close settings">✕</button>
+        </div>
+        <p style="color: var(--mut); font-size: 14px; margin: 6px 0 12px">
+          Add an API key directly here (no <code>.env</code> restart needed) to unlock accurate
+          extraction, red-flag detection, and live translation across <b>all languages</b>.
+        </p>
+
+        <label for="cfg-provider">AI Provider</label>
+        <select id="cfg-provider">
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="openai">OpenAI / Compatible (GPT, Groq, OpenRouter, Ollama)</option>
+          <option value="gemini">Google Gemini</option>
+        </select>
+
+        <label for="cfg-key">API Key</label>
+        <div class="input-group">
+          <input
+            id="cfg-key"
+            type="password"
+            autocomplete="off"
+            placeholder="Paste your API key (e.g. sk-ant-..., sk-..., AIza...)"
+          />
+          <button type="button" class="btn small-btn g" id="cfg-toggle-key">Show</button>
+        </div>
+
+        <div class="grid">
+          <div>
+            <label for="cfg-model">Model ID (optional)</label>
+            <input id="cfg-model" type="text" placeholder="Default for provider" />
+          </div>
+          <div id="cfg-baseurl-wrap" class="hide">
+            <label for="cfg-baseurl">Base URL (OpenAI-compatible)</label>
+            <input id="cfg-baseurl" type="text" placeholder="https://api.openai.com/v1" />
+          </div>
+        </div>
+
+        <label for="cfg-storage">Key Storage Mode</label>
+        <select id="cfg-storage">
+          <option value="server">Save on Server (shared across Patient &amp; Doctor devices)</option>
+          <option value="session">Browser Session Only (BYOK — sent per request, never saved to server disk)</option>
+        </select>
+
+        <div id="cfg-status" class="demo hide" style="margin-top: 10px"></div>
+
+        <div class="actions" style="margin-top: 14px">
+          <button type="button" class="btn g" id="cfg-test">Test Connection</button>
+          <button type="button" class="btn p g" id="cfg-save">Save &amp; Activate</button>
+          <button type="button" class="btn g warn-btn" id="cfg-clear">Clear Key (Demo Mode)</button>
+        </div>
+      </div>
+    </div>
+
     <footer class="site-footer">
       SwasthyaVoice only collects, organizes, and translates patient-reported information for
       clinician review. It never diagnoses, prescribes, or replaces medical judgment. In an
       emergency, call 112.
     </footer>
 
+    <script src="languages.js"></script>
     <script src="app.js"></script>
     <script src="advanced.js"></script>
   </body>
