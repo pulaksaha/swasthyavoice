@@ -4,6 +4,8 @@
 node_modules
 data
 docs
+netlify
+netlify.toml
 test
 *.pdf
 *.log
